@@ -8,7 +8,7 @@ enum Snapshot {
         if let query = Launch.value(after: "--query") { model.query = query }
         if arguments.contains("--dark") { NSApp.appearance = NSAppearance(named: .darkAqua) }
         try? await Task.sleep(for: .milliseconds(400))
-        let root = arguments.contains("--settings") ? AnyView(SettingsView()) : AnyView(PanelView())
+        let root: AnyView = arguments.contains("--settings") ? AnyView(SettingsView()) : arguments.contains("--created") ? AnyView(CreatedView()) : AnyView(SearchView())
 
         let host = NSHostingView(rootView: root.environment(model).environment(\.controlActiveState, .key).background(Color(nsColor: .windowBackgroundColor)))
         let size = host.fittingSize

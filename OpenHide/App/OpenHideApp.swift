@@ -10,13 +10,15 @@ struct OpenHideApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            PanelView()
+            MenuContent()
                 .environment(model)
         } label: {
             Image("MenuBarIcon")
                 .accessibilityLabel("OpenHide")
+            if let flash = model.flash {
+                Text(flash)
+            }
         }
-        .menuBarExtraStyle(.window)
         Settings {
             SettingsView()
                 .environment(model)

@@ -12,18 +12,18 @@
 
 <br/>
 
-<img src="docs/openhide-panel.png" alt="The OpenHide panel: New Address, a search field and your recently created addresses" width="340"/>
+<img src="docs/new-address.png" alt="A new Hide My Email address, copied, with an optional field to name it" width="420"/>
 
 </div>
 
-Signing up somewhere? Click the menu bar icon, click Create New Address, and a new Hide My Email address is on your clipboard. No System Settings.
+Signing up somewhere? Open the menu, choose New Address, and a new Hide My Email address is on your clipboard. No System Settings.
 
 ## What you can do with it
 
 - Create an address in one click. It's copied straight away, and you can name it after the site if you like.
-- Your two most recent addresses are right there. Click one to copy it.
+- Your latest addresses are in the menu. Choose one to copy it.
 - Search every address by site or address.
-- Rename, deactivate, reactivate, and delete from the right-click menu.
+- Rename, deactivate, reactivate, and delete from the right-click menu in search.
 - Open at login.
 
 ## Build from source
@@ -52,10 +52,14 @@ Or open `OpenHide.xcodeproj` in Xcode, pick your team under Signing, and press R
 
 ## Keyboard
 
+With the menu open:
+
 | Key | What it does |
 | :-- | :-- |
 | `⌘N` | New address |
+| `⌘F` | Search addresses |
 | `⌘,` | Settings |
+| `⌘Q` | Quit |
 
 ## Contributing
 

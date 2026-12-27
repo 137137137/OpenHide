@@ -21,24 +21,9 @@ struct SettingsView: View {
                     Button("Open Hide My Email in System Settings…", action: model.openSystemSettings)
                 }
             }
-            Section {
-                Button("Quit OpenHide") { NSApp.terminate(nil) }
-            }
         }
         .formStyle(.grouped)
         .frame(width: 400)
         .fixedSize(horizontal: false, vertical: true)
-    }
-}
-
-struct SettingsRow: View {
-    @Environment(\.openSettings) private var openSettings
-
-    var body: some View {
-        MenuRow(title: "Settings…") {
-            NSApp.activate()
-            openSettings()
-        }
-        .keyboardShortcut(",")
     }
 }

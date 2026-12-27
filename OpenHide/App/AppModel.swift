@@ -22,6 +22,7 @@ final class AppModel {
     private(set) var notice: String?
     private(set) var isCreating = false
     private(set) var createdID: String?
+    private(set) var flash: String?
     var query = ""
     var renamingID: String?
     var confirmingDeleteID: String?
@@ -46,7 +47,7 @@ final class AppModel {
     }
 
     var recent: [Alias] {
-        Array(aliases.filter { $0.isActive && $0.id != createdID }.prefix(2))
+        Array(aliases.filter(\.isActive).prefix(3))
     }
 
     var trimmedQuery: String {
@@ -107,6 +108,7 @@ final class AppModel {
 
     func create(named name: String = "") async {
         guard phase == .ready, !isCreating else { return }
+        createdID = nil
         isCreating = true
         defer { isCreating = false }
         do {
@@ -117,7 +119,7 @@ final class AppModel {
             withAnimation(Motion.standard) {
                 aliases.insert(made, at: 0)
                 query = ""
-                createdID = clean.isEmpty ? made.id : nil
+                createdID = made.id
             }
             copy(made)
         } catch {
@@ -140,11 +142,13 @@ final class AppModel {
         board.clearContents()
         board.setString(alias.address, forType: .string)
         copiedID = alias.id
+        flash = "Copied"
         copyReset?.cancel()
         copyReset = Task {
             try? await Task.sleep(for: .seconds(1.4))
             guard !Task.isCancelled else { return }
             copiedID = nil
+            flash = nil
         }
     }
 
