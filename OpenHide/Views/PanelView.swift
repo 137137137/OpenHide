@@ -22,21 +22,23 @@ struct PanelView: View {
                     .frame(height: 96)
                     .accessibilityLabel("Loading")
             case .signedOut:
-                Prompt(title: "Hide My Email", message: "Sign in to iCloud to get started.") {
+                Prompt(title: "OpenHide", message: "Hide My Email, from your menu bar.") {
                     Button {
                         model.beginSignIn()
                     } label: {
-                        Text(model.isSigningIn ? "Signing In…" : "Sign In…")
+                        Text(model.isSigningIn ? "Signing In…" : "Sign In with Apple Account…")
                             .frame(maxWidth: .infinity)
                     }
+                    .buttonStyle(.borderedProminent)
+                    .keyboardShortcut(.defaultAction)
                     .disabled(model.isSigningIn)
                 }
             case .unavailable(.needsICloudPlus):
-                Prompt(title: "Hide My Email", message: "This account doesn't have iCloud+.") {
+                Prompt(title: "iCloud+ Needed", message: "This account doesn't have iCloud+.") {
                     switchAccount
                 }
             case .unavailable(.webAccessOff):
-                Prompt(title: "Hide My Email", message: "On your iPhone, turn on Access iCloud Data on the Web.") {
+                Prompt(title: "Web Access Is Off", message: "On your iPhone, turn on Access iCloud Data on the Web.") {
                     switchAccount
                 }
             case .ready:
@@ -68,12 +70,17 @@ struct Prompt<Action: View>: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 10) {
-                VStack(alignment: .leading, spacing: 2) {
+            VStack(spacing: 14) {
+                Image(nsImage: NSApp.applicationIconImage)
+                    .resizable()
+                    .frame(width: 64, height: 64)
+                    .accessibilityHidden(true)
+                VStack(spacing: 3) {
                     Text(title)
-                        .font(.headline)
+                        .font(.title3.weight(.semibold))
                     Text(message)
                         .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if let notice = model.notice {
@@ -81,9 +88,12 @@ struct Prompt<Action: View>: View {
                 }
                 action
                     .controlSize(.large)
+                    .padding(.top, 2)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(Metrics.inset)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 20)
+            .padding(.top, 22)
+            .padding(.bottom, 18)
             Divider()
                 .padding(.horizontal, Metrics.inset)
             MenuRow(title: "Settings…") { model.page = .settings }
