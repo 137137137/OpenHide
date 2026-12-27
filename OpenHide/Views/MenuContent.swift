@@ -26,15 +26,12 @@ struct MenuContent: View {
             Button("Search Addresses…", systemImage: "magnifyingglass", action: search)
                 .keyboardShortcut("f")
             if !model.recent.isEmpty {
-                Section("Recent") {
+                Section("Copy Recent") {
                     ForEach(model.recent) { alias in
-                        Button {
+                        Button(alias.isUnnamed ? alias.address : alias.label) {
                             model.copy(alias)
-                        } label: {
-                            Image(systemName: "doc.on.doc")
-                            Text(alias.isUnnamed ? alias.address : alias.label)
-                            Text(alias.isUnnamed ? "Created \(alias.label)" : alias.address)
                         }
+                        .help(alias.address)
                     }
                 }
             }
