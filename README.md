@@ -12,11 +12,11 @@
 
 <br/>
 
-<img src="docs/panel-main.png" alt="The OpenHide panel: New Address, a search field and your recently created addresses" width="340"/>
+<img src="docs/openhide-panel.png" alt="The OpenHide panel: New Address, a search field and your recently created addresses" width="340"/>
 
 </div>
 
-Signing up somewhere? Click the menu bar icon, click New Address, and a new Hide My Email address is on your clipboard. No System Settings.
+Signing up somewhere? Click the menu bar icon, click Create New Address, and a new Hide My Email address is on your clipboard. No System Settings.
 
 ## What you can do with it
 

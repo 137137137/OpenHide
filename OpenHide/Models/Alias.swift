@@ -54,6 +54,10 @@ nonisolated struct Alias: Identifiable, Hashable, Codable {
         try box.encode(isActive, forKey: .isActive)
     }
 
+    var isUnnamed: Bool {
+        label.isEmpty || (try? Date(label, strategy: Date.FormatStyle(date: .abbreviated, time: .shortened))) != nil
+    }
+
     var title: String {
         label.isEmpty ? address : label
     }

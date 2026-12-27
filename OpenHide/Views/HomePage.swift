@@ -19,9 +19,12 @@ struct HomePage: View {
                 Button {
                     Task { await model.create() }
                 } label: {
-                    Text("New Address")
+                    Text("Create New Address")
+                        .fontWeight(.medium)
                         .frame(maxWidth: .infinity)
                 }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
                 .keyboardShortcut("n")
                 .disabled(model.isCreating)
                 if model.isCreating {
@@ -39,9 +42,12 @@ struct HomePage: View {
                     CreatedCard(alias: made)
                         .transition(.opacity)
                 }
-                SearchField(text: $model.query, focused: shown && model.created == nil, onMove: move, onSubmit: submit)
             }
             .padding(Metrics.inset)
+            Divider()
+                .padding(.horizontal, Metrics.inset)
+            SearchField(text: $model.query, focused: shown && model.created == nil, onMove: move, onSubmit: submit)
+                .padding(Metrics.inset)
             list
             Divider()
                 .padding(.horizontal, Metrics.inset)

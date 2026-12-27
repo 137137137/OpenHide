@@ -37,7 +37,8 @@ struct AliasRow: View {
             } label: {
                 HStack(spacing: 8) {
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(alias.title)
+                        Text(alias.isUnnamed ? alias.address : alias.label)
+                            .truncationMode(alias.isUnnamed ? .middle : .tail)
                             .lineLimit(1)
                             .truncationMode(.tail)
                         if copied {
@@ -45,7 +46,7 @@ struct AliasRow: View {
                                 .font(.subheadline.weight(.medium))
                                 .foregroundStyle(.green)
                         } else if !alias.label.isEmpty {
-                            Text(alias.address)
+                            Text(alias.isUnnamed ? "Created \(alias.label)" : alias.address)
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
                                 .lineLimit(1)
