@@ -143,9 +143,9 @@ struct AliasRow: View {
     private var confirmation: some View {
         HStack(spacing: 6) {
             VStack(alignment: .leading, spacing: 1) {
-                Text("Delete this address?")
+                Text("Delete address?")
                     .font(.body.weight(.medium))
-                Text("Mail sent to it will bounce. This can't be undone.")
+                Text("This can't be undone.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)

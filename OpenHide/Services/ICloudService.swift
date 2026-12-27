@@ -117,10 +117,10 @@ final class ICloudService: AliasService {
         guard status == 200 else {
             if isWebAccessOff(data) { throw ServiceError.unavailable(.webAccessOff) }
             if [401, 403, 421, 450].contains(status) { throw ServiceError.signedOut }
-            throw ServiceError.server("iCloud didn't respond as expected (\(status)).")
+            throw ServiceError.server("iCloud error \(status).")
         }
         guard let reply = try? JSONDecoder().decode(Validation.self, from: data), let info = reply.dsInfo else {
-            throw ServiceError.server("iCloud sent a reply OpenHide couldn't read.")
+            throw ServiceError.server("Unexpected reply from iCloud.")
         }
         persist()
         dsid = info.dsid
@@ -153,7 +153,7 @@ final class ICloudService: AliasService {
         let envelope = try? JSONDecoder().decode(Envelope<Payload>.self, from: data)
         guard (200..<300).contains(status), envelope?.success != false, let result = envelope?.result else {
             let reason = envelope?.error?.errorMessage ?? envelope?.reason
-            throw ServiceError.server(reason ?? "iCloud couldn't complete that (\(status)).")
+            throw ServiceError.server(reason ?? "iCloud error \(status).")
         }
         persist()
         return result
@@ -181,7 +181,7 @@ final class ICloudService: AliasService {
         do {
             let (data, response) = try await session.data(for: request)
             let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-            log.info("\(request.httpMethod ?? "GET", privacy: .public) \(request.url?.path ?? "", privacy: .public) \(status)")
+            log.notice("\(request.httpMethod ?? "GET", privacy: .public) \(request.url?.path ?? "", privacy: .public) \(status, privacy: .public)")
             return (data, status)
         } catch let error as URLError where error.code == .cancelled {
             throw CancellationError()

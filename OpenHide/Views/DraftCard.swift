@@ -9,16 +9,13 @@ struct DraftCard: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 6) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("New address")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
                     Group {
                         if let address = model.draft?.address {
                             Text(address)
                                 .textSelection(.enabled)
                                 .help(address)
                         } else {
-                            Text("Generating…")
+                            Text("…")
                                 .foregroundStyle(.tertiary)
                         }
                     }
@@ -38,26 +35,21 @@ struct DraftCard: View {
                     .labelStyle(.iconOnly)
                     .buttonStyle(IconButtonStyle())
                     .disabled(model.draft?.isSaving == true)
-                    .help("Generate a different address")
+                    .help("Different address")
                 }
             }
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Label")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                TextField("What is it for?", text: Binding(get: { model.draft?.label ?? "" }, set: { model.draft?.label = $0 }))
-                    .textFieldStyle(.roundedBorder)
-                    .focused($labelFocused)
-                    .onSubmit { Task { await model.saveDraft() } }
-                    .accessibilityLabel("Label")
-            }
+            TextField("Site or app, like amazon.com", text: Binding(get: { model.draft?.label ?? "" }, set: { model.draft?.label = $0 }))
+                .textFieldStyle(.roundedBorder)
+                .focused($labelFocused)
+                .onSubmit { Task { await model.saveDraft() } }
+                .accessibilityLabel("Site or app")
             HStack {
                 Spacer()
                 Button("Cancel") {
                     withAnimation(Motion.standard) { model.cancelDraft() }
                 }
                     .keyboardShortcut(.cancelAction)
-                Button(model.draft?.isSaving == true ? "Creating…" : "Create and Copy") {
+                Button(model.draft?.isSaving == true ? "Creating…" : "Create") {
                     Task { await model.saveDraft() }
                 }
                 .buttonStyle(.borderedProminent)

@@ -9,9 +9,12 @@ struct OpenHideApp: App {
     }
 
     var body: some Scene {
-        MenuBarExtra("OpenHide", systemImage: "envelope.badge.shield.half.filled") {
+        MenuBarExtra {
             PanelView()
                 .environment(model)
+        } label: {
+            Image("MenuBarIcon")
+                .accessibilityLabel("OpenHide")
         }
         .menuBarExtraStyle(.window)
     }

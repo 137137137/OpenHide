@@ -83,10 +83,10 @@ nonisolated enum ServiceError: Error, Equatable {
 
     var message: String {
         switch self {
-        case .signedOut: "Your iCloud session ended. Sign in again."
-        case .unavailable(.needsICloudPlus): "Hide My Email needs an iCloud+ plan."
-        case .unavailable(.webAccessOff): "Web access to iCloud data is turned off for this account."
-        case .offline: "You're offline. Check your connection and try again."
+        case .signedOut: "Signed out of iCloud."
+        case .unavailable(.needsICloudPlus): "Hide My Email needs iCloud+."
+        case .unavailable(.webAccessOff): "iCloud web access is off."
+        case .offline: "You're offline."
         case .server(let text): text
         }
     }

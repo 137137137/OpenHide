@@ -42,17 +42,16 @@ struct SignedOutView: View {
     var body: some View {
         VStack(spacing: 16) {
             Notice(
-                symbol: expired ? "clock.badge.exclamationmark" : "envelope.badge.shield.half.filled",
-                title: expired ? "Your iCloud session ended" : "Hide My Email, one click away",
-                message: "Sign in on Apple's own iCloud page. OpenHide never sees your password. It keeps only the session, in your Keychain."
+                title: expired ? "Signed out" : "Hide My Email",
+                message: "Your password stays with Apple."
             )
-            Button(model.isSigningIn ? "Waiting for Sign-In…" : "Sign In with Apple Account…") {
+            Button(model.isSigningIn ? "Signing In…" : "Sign In…") {
                 model.beginSignIn()
             }
             .buttonStyle(.borderedProminent)
             .controlSize(.large)
             .keyboardShortcut(.defaultAction)
-            Button("Quit OpenHide") { NSApp.terminate(nil) }
+            Button("Quit") { NSApp.terminate(nil) }
                 .buttonStyle(.link)
                 .font(.callout)
         }
@@ -67,18 +66,18 @@ struct UnavailableView: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            Notice(symbol: "envelope.badge.shield.half.filled", title: title, message: message)
+            Notice(title: title, message: message)
             if reason == .needsICloudPlus, let link = URL(string: "https://www.apple.com/icloud/") {
                 Link("Learn About iCloud+", destination: link)
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
             }
             HStack(spacing: 16) {
-                Button("Use Another Account") {
+                Button("Switch Account") {
                     model.signOut()
                     model.beginSignIn()
                 }
-                Button("Quit OpenHide") { NSApp.terminate(nil) }
+                Button("Quit") { NSApp.terminate(nil) }
             }
             .buttonStyle(.link)
             .font(.callout)
@@ -89,17 +88,17 @@ struct UnavailableView: View {
 
     private var title: String {
         switch reason {
-        case .needsICloudPlus: "Hide My Email isn't on this account"
-        case .webAccessOff: "iCloud web access is off"
+        case .needsICloudPlus: "Needs iCloud+"
+        case .webAccessOff: "Web access is off"
         }
     }
 
     private var message: String {
         switch reason {
         case .needsICloudPlus:
-            "Hide My Email comes with iCloud+ and Apple One. This Apple Account doesn't have either yet."
+            "Hide My Email is part of iCloud+."
         case .webAccessOff:
-            "On your iPhone, open Settings, tap your name, then iCloud, and turn on Access iCloud Data on the Web. Then sign in again."
+            "On your iPhone, turn on Access iCloud Data on the Web."
         }
     }
 }

@@ -15,7 +15,7 @@ struct SettingsPage: View {
                     .buttonStyle(IconButtonStyle())
                     .keyboardShortcut(.cancelAction)
                     .help("Back to addresses")
-                Text("OpenHide Settings")
+                Text("Settings")
                     .font(.headline)
                 Spacer()
             }
@@ -55,7 +55,7 @@ struct SettingsPage: View {
                         .fixedSize()
                 }
                 Divider()
-                Button("Manage in System Settings…", action: model.openSystemSettings)
+                Button("Open in System Settings…", action: model.openSystemSettings)
                     .buttonStyle(.link)
             }
             .padding(Metrics.inset + 2)
@@ -65,7 +65,7 @@ struct SettingsPage: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 Spacer()
-                Button("Quit OpenHide") { NSApp.terminate(nil) }
+                Button("Quit") { NSApp.terminate(nil) }
                     .keyboardShortcut("q")
                     .controlSize(.small)
             }

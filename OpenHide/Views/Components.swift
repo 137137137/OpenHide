@@ -63,25 +63,27 @@ struct Banner: View {
 }
 
 struct Notice: View {
-    let symbol: String
+    var symbol = "MenuBarIcon"
     let title: String
-    let message: String
+    var message: String?
 
     var body: some View {
         VStack(spacing: 8) {
-            Image(systemName: symbol)
-                .font(.system(size: 30, weight: .regular))
+            Image(symbol)
+                .resizable()
+                .frame(width: 36, height: 36)
                 .foregroundStyle(.secondary)
-                .symbolRenderingMode(.hierarchical)
                 .accessibilityHidden(true)
             Text(title)
                 .font(.headline)
                 .multilineTextAlignment(.center)
-            Text(message)
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
+            if let message {
+                Text(message)
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .frame(maxWidth: .infinity)
     }

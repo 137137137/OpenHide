@@ -44,8 +44,8 @@ final class DemoService: AliasService {
 
     func generate() async throws -> String {
         counter += 1
-        let words = ["amber", "quiet", "harbor", "maple", "cobalt", "drift"]
-        return "\(words[counter % words.count])-\(words[(counter + 2) % words.count]).\(counter)\(counter + 3)@icloud.com"
+        let words = ["walnut", "ferry", "lantern", "otter", "plum", "crumb"]
+        return "\(words[counter % words.count]).\(counter)\(counter + 3).\(words[(counter + 2) % words.count])@icloud.com"
     }
 
     func reserve(address: String, label: String, note: String) async throws -> Alias {
@@ -72,12 +72,12 @@ final class DemoService: AliasService {
     func signOut() {}
 
     private static let normal: [Alias] = [
-        Alias(id: "1", address: "amber-harbor.0q@icloud.com", label: "Newsletter sign-ups", created: .now.addingTimeInterval(-3600)),
-        Alias(id: "2", address: "quiet-maple.7f@icloud.com", label: "Online shopping", note: "Used for store accounts", created: .now.addingTimeInterval(-86400 * 3)),
-        Alias(id: "3", address: "cobalt-drift.2k@icloud.com", label: "Travel bookings", created: .now.addingTimeInterval(-86400 * 12)),
-        Alias(id: "4", address: "harbor-quiet.5m@icloud.com", label: "Conference tickets", created: .now.addingTimeInterval(-86400 * 40)),
-        Alias(id: "5", address: "maple-amber.9c@icloud.com", label: "Beta programs", created: .now.addingTimeInterval(-86400 * 90)),
-        Alias(id: "6", address: "drift-cobalt.4x@icloud.com", label: "Old forum account", created: .now.addingTimeInterval(-86400 * 400), isActive: false),
+        Alias(id: "1", address: "walnut.07.ferry@icloud.com", label: "amazon.com", created: .now.addingTimeInterval(-3600)),
+        Alias(id: "2", address: "mossy_lantern3k@icloud.com", label: "nytimes.com", created: .now.addingTimeInterval(-86400 * 3)),
+        Alias(id: "3", address: "brisk.otter_91@icloud.com", label: "airbnb.com", created: .now.addingTimeInterval(-86400 * 12)),
+        Alias(id: "4", address: "plum-harbor0q@icloud.com", label: "spotify.com", created: .now.addingTimeInterval(-86400 * 40)),
+        Alias(id: "5", address: "tidal-crumb.4x@icloud.com", label: "github.com", created: .now.addingTimeInterval(-86400 * 90)),
+        Alias(id: "6", address: "dusty22cedar@icloud.com", label: "oldforum.net", created: .now.addingTimeInterval(-86400 * 400), isActive: false),
     ]
 
     private static let worst: [Alias] = {

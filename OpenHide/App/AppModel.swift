@@ -199,7 +199,7 @@ final class AppModel {
         do {
             try LoginItem.set(enabled)
         } catch {
-            show("Couldn't change the login item. Move OpenHide to Applications and try again.")
+            show("Move OpenHide to Applications first.")
         }
         launchAtLogin = LoginItem.isEnabled
     }
@@ -233,13 +233,9 @@ final class AppModel {
     private func finishSignIn(_ cookies: [HTTPCookie]) async {
         do {
             account = try await service.adopt(cookies)
-            signIn.close()
             phase = .ready
             await refresh()
-        } catch ServiceError.signedOut {
-            signIn.retry()
         } catch {
-            signIn.close()
             handle(error)
         }
     }
@@ -267,7 +263,7 @@ final class AppModel {
     private func handle(_ error: any Error, quiet: Bool = false) {
         if error is CancellationError { return }
         guard let failure = error as? ServiceError else {
-            if !quiet { show("Something went wrong. Try again.") }
+            if !quiet { show("Something went wrong.") }
             return
         }
         switch failure {

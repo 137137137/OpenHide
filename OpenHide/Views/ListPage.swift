@@ -82,7 +82,7 @@ struct ListPage: View {
                 .labelStyle(.iconOnly)
                 .buttonStyle(IconButtonStyle())
                 .disabled(model.draft != nil)
-                .help("Create a new address (⌘N)")
+                .help("New address (⌘N)")
         }
         .padding(Metrics.inset)
     }
@@ -96,9 +96,9 @@ struct ListPage: View {
                 .frame(height: 140)
                 .accessibilityLabel("Loading addresses")
         } else if model.aliases.isEmpty {
-            empty(title: "No addresses yet", message: "Create one and it's copied, ready to paste.", action: "Create an Address")
+            empty(title: "No addresses", action: "New Address")
         } else if visible.isEmpty && model.inactive.isEmpty {
-            empty(title: "No matches", message: "Nothing matches “\(model.trimmedQuery)”.", action: "Create “\(model.trimmedQuery)”")
+            empty(title: "No matches", action: "Create “\(model.trimmedQuery)”")
         } else {
             ScrollViewReader { proxy in
                 ScrollView {
@@ -158,17 +158,11 @@ struct ListPage: View {
         .accessibilityValue(showInactive ? "Expanded" : "Collapsed")
     }
 
-    private func empty(title: String, message: String, action: String) -> some View {
-        VStack(spacing: 12) {
-            VStack(spacing: 4) {
-                Text(title)
-                    .font(.headline)
-                Text(message)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(3)
-            }
+    private func empty(title: String, action: String) -> some View {
+        VStack(spacing: 10) {
+            Text(title)
+                .font(.headline)
+                .foregroundStyle(.secondary)
             if model.draft == nil {
                 Button {
                     withAnimation(Motion.standard) { model.beginDraft(label: model.trimmedQuery) }
@@ -181,7 +175,7 @@ struct ListPage: View {
         }
         .padding(.horizontal, 24)
         .frame(maxWidth: .infinity)
-        .frame(height: 140)
+        .frame(height: 110)
     }
 
     private var footer: some View {
@@ -230,7 +224,7 @@ struct ListPage: View {
     private var status: String {
         if model.isRefreshing && !model.aliases.isEmpty { return "Updating…" }
         let count = model.aliases.count(where: \.isActive)
-        return count == 1 ? "1 active address" : "\(count) active addresses"
+        return "\(count) active"
     }
 
     private func move(_ step: Int) -> KeyPress.Result {
