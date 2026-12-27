@@ -11,17 +11,6 @@ final class AppModel {
         case ready
     }
 
-    struct Draft: Equatable {
-        var address: String?
-        var label = ""
-        var isGenerating = false
-        var isSaving = false
-    }
-
-    enum Page {
-        case list, all
-    }
-
     private(set) var phase: Phase = .launching
     private(set) var account: Account?
     private(set) var aliases: [Alias] = []
@@ -31,9 +20,9 @@ final class AppModel {
     private(set) var copiedID: String?
     private(set) var busyIDs: Set<String> = []
     private(set) var notice: String?
+    private(set) var isCreating = false
+    private(set) var createdID: String?
     var query = ""
-    var draft: Draft?
-    var page: Page = .list
     var renamingID: String?
     var confirmingDeleteID: String?
     var launchAtLogin = LoginItem.isEnabled
@@ -57,7 +46,7 @@ final class AppModel {
     }
 
     var recent: [Alias] {
-        Array(aliases.filter(\.isActive).prefix(5))
+        Array(aliases.filter { $0.isActive && $0.id != createdID }.prefix(2))
     }
 
     var trimmedQuery: String {
@@ -76,10 +65,7 @@ final class AppModel {
     }
 
     func panelOpened() {
-        if draft == nil {
-            page = .list
-            query = ""
-        }
+        query = ""
         guard phase == .ready else { return }
         let stale = lastUpdated.map { Date().timeIntervalSince($0) > 60 } ?? true
         if stale { Task { await refresh(silently: true) } }
@@ -110,60 +96,43 @@ final class AppModel {
         service.signOut()
         account = nil
         aliases = []
-        draft = nil
+        createdID = nil
         lastUpdated = nil
-        page = .list
         phase = .signedOut(expired: false)
     }
 
-    func beginDraft(label: String = "") {
-        guard phase == .ready else { return }
-        page = .list
-        query = ""
-        if draft == nil {
-            draft = Draft(label: label)
-        } else if !label.isEmpty {
-            draft?.label = label
-        }
-        if draft?.address == nil { Task { await shuffle() } }
+    var created: Alias? {
+        aliases.first { $0.id == createdID }
     }
 
-    func cancelDraft() {
-        draft = nil
-    }
-
-    func shuffle() async {
-        guard draft != nil, draft?.isGenerating == false else { return }
-        draft?.isGenerating = true
+    func create(named name: String = "") async {
+        guard phase == .ready, !isCreating else { return }
+        isCreating = true
+        defer { isCreating = false }
         do {
             let address = try await service.generate()
-            draft?.address = address
-        } catch {
-            handle(error)
-        }
-        draft?.isGenerating = false
-    }
-
-    var canSaveDraft: Bool {
-        guard let draft else { return false }
-        return draft.address != nil && !draft.isSaving && !draft.isGenerating && !draft.label.trimmingCharacters(in: .whitespaces).isEmpty
-    }
-
-    func saveDraft() async {
-        guard canSaveDraft, let pending = draft, let address = pending.address else { return }
-        draft?.isSaving = true
-        do {
-            let created = try await service.reserve(address: address, label: pending.label.trimmingCharacters(in: .whitespaces), note: "")
+            let clean = name.trimmingCharacters(in: .whitespaces)
+            let label = clean.isEmpty ? Date.now.formatted(date: .abbreviated, time: .shortened) : clean
+            let made = try await service.reserve(address: address, label: label, note: "")
             withAnimation(Motion.standard) {
-                aliases.insert(created, at: 0)
-                draft = nil
+                aliases.insert(made, at: 0)
                 query = ""
+                createdID = clean.isEmpty ? made.id : nil
             }
-            copy(created)
+            copy(made)
         } catch {
-            draft?.isSaving = false
             handle(error)
         }
+    }
+
+    func dismissCreated() {
+        withAnimation(Motion.standard) { createdID = nil }
+    }
+
+    func nameCreated(_ name: String) async {
+        guard let made = created else { return }
+        withAnimation(Motion.standard) { createdID = nil }
+        await rename(made, to: name)
     }
 
     func copy(_ alias: Alias) {
@@ -277,10 +246,10 @@ final class AppModel {
         }
         switch failure {
         case .signedOut:
-            draft = nil
+        createdID = nil
             phase = .signedOut(expired: account != nil || service.hasSavedSession)
         case .unavailable(let reason):
-            draft = nil
+        createdID = nil
             phase = .unavailable(reason)
         case .offline, .server:
             if !quiet { show(failure.message) }

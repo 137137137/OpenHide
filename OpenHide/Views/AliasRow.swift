@@ -23,9 +23,9 @@ struct AliasRow: View {
                 row
             }
         }
-        .padding(.horizontal, 8)
+        .padding(.horizontal, 6)
         .frame(minHeight: 38)
-        .background(.primary.opacity(hovering || highlighted ? 0.07 : 0), in: .rect(cornerRadius: Metrics.corner))
+        .background(.quaternary.opacity(hovering || highlighted ? 1 : 0), in: .rect(cornerRadius: Metrics.corner))
         .onHover { hovering = $0 }
         .contextMenu { actions }
     }
@@ -40,7 +40,11 @@ struct AliasRow: View {
                         Text(alias.title)
                             .lineLimit(1)
                             .truncationMode(.tail)
-                        if !alias.label.isEmpty {
+                        if copied {
+                            Text("Copied")
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(.green)
+                        } else if !alias.label.isEmpty {
                             Text(alias.address)
                                 .font(.subheadline)
                                 .foregroundStyle(.secondary)
@@ -48,7 +52,7 @@ struct AliasRow: View {
                                 .truncationMode(.middle)
                         }
                     }
-                    .opacity(alias.isActive ? 1 : 0.55)
+                    .opacity(alias.isActive ? 1 : 0.5)
                     Spacer(minLength: 4)
                     trailing
                 }
@@ -67,11 +71,6 @@ struct AliasRow: View {
             ProgressView()
                 .controlSize(.small)
                 .frame(width: 26, height: 26)
-        } else if copied {
-            Text("Copied")
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(.green)
-                .transition(.opacity)
         }
     }
 

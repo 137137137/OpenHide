@@ -4,7 +4,7 @@ enum Metrics {
     static let width: CGFloat = 300
     static let inset: CGFloat = 12
     static let listHeight: CGFloat = 340
-    static let corner: CGFloat = 6
+    static let corner: CGFloat = 8
 }
 
 enum Motion {
@@ -29,57 +29,13 @@ struct MenuRow: View {
                         .monospacedDigit()
                 }
             }
-            .padding(.horizontal, 8)
+            .padding(.horizontal, 6)
             .frame(height: 24)
-            .background(.primary.opacity(hovering ? 0.08 : 0), in: .rect(cornerRadius: Metrics.corner))
+            .background(.quaternary.opacity(hovering ? 1 : 0), in: .rect(cornerRadius: Metrics.corner))
             .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .onHover { hovering = $0 }
-    }
-}
-
-struct PageHeader: View {
-    @Environment(AppModel.self) private var model
-    let title: String
-
-    var body: some View {
-        ZStack {
-            Text(title)
-                .font(.headline)
-            HStack {
-                Button {
-                    model.page = .list
-                } label: {
-                    Label("Back", systemImage: "chevron.left")
-                        .labelStyle(.iconOnly)
-                        .font(.body.weight(.semibold))
-                        .frame(width: 24, height: 24)
-                        .contentShape(.rect)
-                }
-                .buttonStyle(.plain)
-                .foregroundStyle(.secondary)
-                .keyboardShortcut(.cancelAction)
-                .help("Back")
-                Spacer()
-            }
-        }
-        .padding(.horizontal, 8)
-        .frame(height: 40)
-    }
-}
-
-struct SectionTitle: View {
-    let text: String
-
-    var body: some View {
-        Text(text)
-            .font(.subheadline.weight(.semibold))
-            .foregroundStyle(.secondary)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 8)
-            .padding(.top, 6)
-            .padding(.bottom, 2)
     }
 }
 

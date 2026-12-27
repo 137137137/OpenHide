@@ -12,18 +12,18 @@
 
 <br/>
 
-<img src="docs/panel-menu.png" alt="The OpenHide panel: New Address above your most recent addresses" width="340"/>
+<img src="docs/panel-main.png" alt="The OpenHide panel: New Address, a search field and your recently created addresses" width="340"/>
 
 </div>
 
-Signing up somewhere? Click the menu bar icon, type the site, and a new Hide My Email address is on your clipboard. No System Settings.
+Signing up somewhere? Click the menu bar icon, click New Address, and a new Hide My Email address is on your clipboard. No System Settings.
 
 ## What you can do with it
 
-- Create an address for a site in a few seconds. It's copied as soon as it's made.
-- Your latest addresses are right there. Click one to copy it.
-- Search all of them by site or address.
-- Rename, deactivate, reactivate, and delete.
+- Create an address in one click. It's copied straight away, and you can name it after the site if you like.
+- Your two most recent addresses are right there. Click one to copy it.
+- Search every address by site or address.
+- Rename, deactivate, reactivate, and delete from the right-click menu.
 - Open at login.
 
 ## Build from source

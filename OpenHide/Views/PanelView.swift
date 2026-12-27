@@ -25,11 +25,9 @@ struct PanelView: View {
                         model.beginSignIn()
                     } label: {
                         Text(model.isSigningIn ? "Signing In…" : "Sign In with Apple Account…")
-                            .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
                     .keyboardShortcut(.defaultAction)
-                    .disabled(model.isSigningIn)
                 }
             case .unavailable(.needsICloudPlus):
                 Prompt(title: "iCloud+ Needed", message: "This account doesn't have iCloud+.") {
@@ -40,11 +38,7 @@ struct PanelView: View {
                     switchAccount
                 }
             case .ready:
-                if model.page == .all {
-                    AllPage()
-                } else {
-                    HomePage()
-                }
+                HomePage()
             }
         }
     }
@@ -55,7 +49,6 @@ struct PanelView: View {
             model.beginSignIn()
         } label: {
             Text("Use Another Account…")
-                .frame(maxWidth: .infinity)
         }
     }
 }
