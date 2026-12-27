@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
-  <img src="docs/logo.svg" alt="OpenHide" width="360">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/wordmark-dark.svg">
+  <img src="docs/wordmark.svg" alt="OpenHide" width="360">
 </picture>
 
 <p>Hide My Email from your menu bar. Free and open source.</p>

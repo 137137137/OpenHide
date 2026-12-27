@@ -1,14 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="OpenHide app icon">
-  <defs>
-    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34363D"/><stop offset="1" stop-color="#15161A"/></linearGradient>
-    <filter id="contact" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="9" stdDeviation="15" flood-color="#000000" flood-opacity="0.30"/></filter>
-  </defs>
-  <rect x="100" y="96" width="824" height="824" rx="185" fill="url(#plate)" filter="url(#contact)"/>
-  <circle cx="512" cy="508" r="98" fill="none" stroke="#7C79FF" stroke-width="70"/>
-  <path d="M610 424 L610 529 C610 606 722 620 749.72 567.27 A245 245 0 0 0 562.94 268.35" fill="none" stroke="#7C79FF" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M452.73 270.28 A245 245 0 0 0 269.38 473.9" fill="none" stroke="#5A9BFF" stroke-width="70" stroke-linecap="round"/>
-  <path d="M278.99 583.71 A245 245 0 0 0 341.81 684.24" fill="none" stroke="#3DBBFF" stroke-width="70" stroke-linecap="round"/>
-  <circle cx="436.29" cy="741.01" r="35" fill="#55E0F2" opacity="1"/>
-  <circle cx="533.35" cy="752.07" r="26.25" fill="#55E0F2" opacity="0.8"/>
-  <circle cx="615.54" cy="730.05" r="18.2" fill="#55E0F2" opacity="0.6"/>
+  <rect x="100" y="96" width="824" height="824" rx="185" fill="#2F7BF6"/>
+  <circle cx="512" cy="508" r="98" fill="none" stroke="#FFFFFF" stroke-width="70"/>
+  <path d="M610 424 L610 529 C610 606 722 620 749.72 567.27 A245 245 0 0 0 562.94 268.35" fill="none" stroke="#FFFFFF" stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M452.73 270.28 A245 245 0 0 0 269.38 473.9" fill="none" stroke="#FFFFFF" stroke-width="70" stroke-linecap="round"/>
+  <path d="M278.99 583.71 A245 245 0 0 0 341.81 684.24" fill="none" stroke="#FFFFFF" stroke-width="70" stroke-linecap="round"/>
+  <circle cx="436.29" cy="741.01" r="35" fill="#FFFFFF" opacity="1"/>
+  <circle cx="533.35" cy="752.07" r="26.25" fill="#FFFFFF" opacity="1"/>
+  <circle cx="615.54" cy="730.05" r="18.2" fill="#FFFFFF" opacity="1"/>
 </svg>
