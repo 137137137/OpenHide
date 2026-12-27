@@ -19,7 +19,7 @@ final class AppModel {
     }
 
     enum Page {
-        case list, all, settings
+        case list, all
     }
 
     private(set) var phase: Phase = .launching
@@ -76,6 +76,10 @@ final class AppModel {
     }
 
     func panelOpened() {
+        if draft == nil {
+            page = .list
+            query = ""
+        }
         guard phase == .ready else { return }
         let stale = lastUpdated.map { Date().timeIntervalSince($0) > 60 } ?? true
         if stale { Task { await refresh(silently: true) } }

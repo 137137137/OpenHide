@@ -37,8 +37,7 @@ struct HomePage: View {
                     model.query = ""
                     model.page = .all
                 }
-                MenuRow(title: "Settings…") { model.page = .settings }
-                    .keyboardShortcut(",")
+                SettingsRow()
             }
             .padding(6)
         }

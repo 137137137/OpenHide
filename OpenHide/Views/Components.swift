@@ -44,16 +44,28 @@ struct PageHeader: View {
     let title: String
 
     var body: some View {
-        HStack {
+        ZStack {
             Text(title)
                 .font(.headline)
-            Spacer()
-            Button("Done") { model.page = .list }
+            HStack {
+                Button {
+                    model.page = .list
+                } label: {
+                    Label("Back", systemImage: "chevron.left")
+                        .labelStyle(.iconOnly)
+                        .font(.body.weight(.semibold))
+                        .frame(width: 24, height: 24)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
                 .keyboardShortcut(.cancelAction)
-                .controlSize(.small)
+                .help("Back")
+                Spacer()
+            }
         }
-        .padding(.horizontal, Metrics.inset)
-        .frame(height: 44)
+        .padding(.horizontal, 8)
+        .frame(height: 40)
     }
 }
 

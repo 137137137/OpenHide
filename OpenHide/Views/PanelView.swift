@@ -11,9 +11,7 @@ struct PanelView: View {
 
     @ViewBuilder
     private var content: some View {
-        if model.page == .settings {
-            SettingsPage()
-        } else {
+        Group {
             switch model.phase {
             case .launching:
                 ProgressView()
@@ -96,7 +94,7 @@ struct Prompt<Action: View>: View {
             .padding(.bottom, 18)
             Divider()
                 .padding(.horizontal, Metrics.inset)
-            MenuRow(title: "Settings…") { model.page = .settings }
+            SettingsRow()
                 .padding(6)
         }
     }

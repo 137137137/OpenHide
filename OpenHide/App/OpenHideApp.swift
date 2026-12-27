@@ -17,6 +17,10 @@ struct OpenHideApp: App {
                 .accessibilityLabel("OpenHide")
         }
         .menuBarExtraStyle(.window)
+        Settings {
+            SettingsView()
+                .environment(model)
+        }
     }
 }
 
