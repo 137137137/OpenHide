@@ -21,30 +21,26 @@ struct MenuContent: View {
             Text("Turn on Access iCloud Data on the Web")
             Button("Use Another Account…", action: switchAccount)
         case .ready:
-            Button("New Address", action: create)
+            Button("New Address", systemImage: "plus", action: create)
                 .keyboardShortcut("n")
+            Button("Search Addresses…", systemImage: "magnifyingglass", action: search)
+                .keyboardShortcut("f")
             if !model.recent.isEmpty {
-                Section("Recently Created") {
+                Section("Recent") {
                     ForEach(model.recent) { alias in
                         Button {
                             model.copy(alias)
                         } label: {
+                            Image(systemName: "doc.on.doc")
                             Text(alias.isUnnamed ? alias.address : alias.label)
-                            if !alias.isUnnamed {
-                                Text(alias.address)
-                            }
+                            Text(alias.isUnnamed ? "Created \(alias.label)" : alias.address)
                         }
                     }
                 }
             }
-            if model.recent.isEmpty {
-                Divider()
-            }
-            Button("Search Addresses…", action: search)
-                .keyboardShortcut("f")
         }
         Divider()
-        Button("Settings…") {
+        Button("Settings…", systemImage: "gear") {
             NSApp.activate()
             openSettings()
         }
