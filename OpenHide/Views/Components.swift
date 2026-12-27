@@ -30,7 +30,7 @@ struct MenuRow: View {
                 }
             }
             .padding(.horizontal, 8)
-            .frame(height: 26)
+            .frame(height: 24)
             .background(.primary.opacity(hovering ? 0.08 : 0), in: .rect(cornerRadius: Metrics.corner))
             .contentShape(.rect)
         }
@@ -62,7 +62,7 @@ struct SectionTitle: View {
 
     var body: some View {
         Text(text)
-            .font(.subheadline.weight(.medium))
+            .font(.subheadline.weight(.semibold))
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 8)

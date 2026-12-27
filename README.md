@@ -12,7 +12,7 @@
 
 <br/>
 
-<img src="docs/panel.png" alt="The OpenHide panel: a New Address button above your most recent addresses" width="340"/>
+<img src="docs/screenshot.png" alt="The OpenHide panel: New Address above your most recent addresses" width="340"/>
 
 </div>
 

@@ -24,7 +24,7 @@ struct AliasRow: View {
             }
         }
         .padding(.horizontal, 8)
-        .frame(minHeight: 42)
+        .frame(minHeight: 38)
         .background(.primary.opacity(hovering || highlighted ? 0.07 : 0), in: .rect(cornerRadius: Metrics.corner))
         .onHover { hovering = $0 }
         .contextMenu { actions }
@@ -38,7 +38,6 @@ struct AliasRow: View {
                 HStack(spacing: 8) {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(alias.title)
-                            .font(.body.weight(.medium))
                             .lineLimit(1)
                             .truncationMode(.tail)
                         if !alias.label.isEmpty {

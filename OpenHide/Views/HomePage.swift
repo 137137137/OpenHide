@@ -20,17 +20,18 @@ struct HomePage: View {
                         Text("New Address")
                             .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.extraLarge)
+                    .controlSize(.large)
                     .keyboardShortcut("n")
                     .transition(.opacity)
                 }
             }
             .padding(Metrics.inset)
             Divider()
+                .padding(.horizontal, Metrics.inset)
             recent
                 .padding(6)
             Divider()
+                .padding(.horizontal, Metrics.inset)
             VStack(spacing: 0) {
                 MenuRow(title: "All Addresses…", detail: model.aliases.isEmpty ? nil : "\(model.aliases.count)") {
                     model.query = ""
