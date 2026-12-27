@@ -57,7 +57,7 @@ struct MenuContent: View {
     private func search() {
         model.query = ""
         model.panelOpened()
-        Windows.shared.show("search", title: "Search Addresses", content: SearchView().environment(model))
+        Windows.shared.show("search", title: "Addresses", resizable: true, content: SearchView().environment(model))
     }
 
     private func switchAccount() {

@@ -5,19 +5,22 @@ final class Windows: NSObject, NSWindowDelegate {
     static let shared = Windows()
     private var open: [String: NSWindow] = [:]
 
-    func show(_ id: String, title: String, content: some View) {
+    func show(_ id: String, title: String, resizable: Bool = false, content: some View) {
         if let window = open[id] {
             NSApp.activate()
             window.makeKeyAndOrderFront(nil)
             return
         }
         let host = NSHostingController(rootView: content)
+        host.sceneBridgingOptions = [.toolbars, .title]
         let window = NSWindow(contentViewController: host)
         window.identifier = NSUserInterfaceItemIdentifier(id)
         window.title = title
-        window.styleMask = [.titled, .closable, .fullSizeContentView]
-        window.titlebarAppearsTransparent = true
+        window.styleMask = resizable ? [.titled, .closable, .resizable, .fullSizeContentView] : [.titled, .closable, .fullSizeContentView]
+        window.titlebarAppearsTransparent = !resizable
         window.isMovableByWindowBackground = true
+        window.isOpaque = false
+        window.backgroundColor = .clear
         window.isReleasedWhenClosed = false
         window.delegate = self
         window.center()

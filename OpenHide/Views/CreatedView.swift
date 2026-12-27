@@ -48,6 +48,7 @@ struct CreatedView: View {
         .padding(20)
         .padding(.top, 8)
         .frame(width: 380)
+        .background(Glass())
         .onExitCommand(perform: finish)
     }
 

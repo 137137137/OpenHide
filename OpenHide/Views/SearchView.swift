@@ -2,62 +2,119 @@ import SwiftUI
 
 struct SearchView: View {
     @Environment(AppModel.self) private var model
-    @State private var highlighted: String?
-    @State private var shown = false
+    @State private var renaming: Alias?
+    @State private var newName = ""
+    @State private var deleting: Alias?
 
     private var matches: [Alias] { model.active + model.inactive }
 
     var body: some View {
         @Bindable var model = model
-        VStack(spacing: 0) {
-            SearchField(text: $model.query, focused: shown, onMove: move, onSubmit: submit)
-                .padding(.horizontal, 12)
-                .padding(.top, 28)
-                .padding(.bottom, 10)
-            if let notice = model.notice {
-                Banner(text: notice)
-                    .padding(.horizontal, 12)
-                    .padding(.bottom, 8)
+        NavigationStack {
+            List {
+                if let notice = model.notice {
+                    Text(notice)
+                        .foregroundStyle(.orange)
+                }
+                ForEach(matches) { alias in
+                    row(alias)
+                }
             }
-            Divider()
-            if matches.isEmpty {
-                Text(model.aliases.isEmpty ? "No Addresses" : "No Results")
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else {
-                ScrollViewReader { proxy in
-                    ScrollView {
-                        LazyVStack(spacing: 1) {
-                            ForEach(matches) { alias in
-                                AliasRow(alias: alias, highlighted: highlighted == alias.id)
-                                    .id(alias.id)
-                            }
-                        }
-                        .padding(6)
-                    }
-                    .onChange(of: highlighted) { _, target in
-                        if let target { proxy.scrollTo(target) }
+            .scrollContentBackground(.hidden)
+            .overlay {
+                if matches.isEmpty {
+                    if model.trimmedQuery.isEmpty {
+                        ContentUnavailableView("No Addresses", systemImage: "at")
+                    } else {
+                        ContentUnavailableView.search(text: model.trimmedQuery)
                     }
                 }
             }
+            .searchable(text: $model.query, placement: .toolbar, prompt: "Search")
+            .navigationTitle("Addresses")
         }
-        .frame(width: 380, height: 460)
-        .onAppear { shown = true }
-        .onChange(of: model.query) { highlighted = nil }
+        .background(Glass())
+        .frame(minWidth: 380, idealWidth: 420, minHeight: 320, idealHeight: 520)
         .onExitCommand { Windows.shared.close("search") }
-    }
-
-    private func move(_ step: Int) {
-        let list = matches
-        guard !list.isEmpty else { return }
-        let current = highlighted.flatMap { id in list.firstIndex { $0.id == id } }
-        let next = current.map { min(max($0 + step, 0), list.count - 1) } ?? (step > 0 ? 0 : list.count - 1)
-        highlighted = list[next].id
-    }
-
-    private func submit() {
-        if let pick = matches.first(where: { $0.id == highlighted }) {
-            model.copy(pick)
+        .alert("Rename Address", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
+            TextField("Site or app", text: $newName)
+            Button("Cancel", role: .cancel) {}
+            Button("Rename") {
+                if let alias = renaming {
+                    Task { await model.rename(alias, to: newName) }
+                }
+            }
+        }
+        .confirmationDialog("Delete this address?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } })) {
+            Button("Delete", role: .destructive) {
+                if let alias = deleting {
+                    Task { await model.delete(alias) }
+                }
+            }
+        } message: {
+            Text("This can't be undone.")
         }
     }
+
+    private func row(_ alias: Alias) -> some View {
+        Button {
+            model.copy(alias)
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(alias.isUnnamed ? alias.address : alias.label)
+                        .lineLimit(1)
+                        .truncationMode(alias.isUnnamed ? .middle : .tail)
+                    Text(alias.isUnnamed ? "Created \(alias.label)" : alias.address)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                }
+                .opacity(alias.isActive ? 1 : 0.5)
+                Spacer(minLength: 8)
+                if model.busyIDs.contains(alias.id) {
+                    ProgressView()
+                        .controlSize(.small)
+                } else if model.copiedID == alias.id {
+                    Text("Copied")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(.green)
+                } else if !alias.isActive {
+                    Text("Inactive")
+                        .font(.subheadline)
+                        .foregroundStyle(.tertiary)
+                }
+            }
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .help("Copy \(alias.address)")
+        .contextMenu {
+            Button("Copy Address") { model.copy(alias) }
+            Button("Rename…") {
+                newName = alias.isUnnamed ? "" : alias.label
+                renaming = alias
+            }
+            Divider()
+            if alias.isActive {
+                Button("Deactivate") { Task { await model.setActive(false, alias) } }
+            } else {
+                Button("Reactivate") { Task { await model.setActive(true, alias) } }
+                Button("Delete…", role: .destructive) { deleting = alias }
+            }
+        }
+    }
+}
+
+struct Glass: NSViewRepresentable {
+    func makeNSView(context: Context) -> NSVisualEffectView {
+        let view = NSVisualEffectView()
+        view.material = .popover
+        view.blendingMode = .behindWindow
+        view.state = .active
+        return view
+    }
+
+    func updateNSView(_ view: NSVisualEffectView, context: Context) {}
 }
