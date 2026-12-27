@@ -12,7 +12,7 @@
 
 <br/>
 
-<img src="docs/hero.png" alt="OpenHide listing Hide My Email addresses by site, and creating a new one for netflix.com" width="720"/>
+<img src="docs/hero.png" alt="The OpenHide panel: a New Address button above your most recent addresses" width="340"/>
 
 </div>
 
@@ -21,8 +21,8 @@ Signing up somewhere? Click the menu bar icon, type the site, and a new Hide My 
 ## What you can do with it
 
 - Create an address for a site in a few seconds. It's copied as soon as it's made.
-- Search your addresses by site or address.
-- Click any address to copy it.
+- Your latest addresses are right there. Click one to copy it.
+- Search all of them by site or address.
 - Rename, deactivate, reactivate, and delete.
 - Open at login.
 
@@ -55,9 +55,6 @@ Or open `OpenHide.xcodeproj` in Xcode, pick your team under Signing, and press R
 | Key | What it does |
 | :-- | :-- |
 | `⌘N` | New address |
-| `↑` `↓` | Move through the list |
-| `Return` | Copy the selected address, or create one from your search |
-| `⌘R` | Refresh |
 | `⌘,` | Settings |
 
 ## Contributing

@@ -10,10 +10,11 @@ enum Snapshot {
             model.beginDraft(label: Launch.value(after: "--label") ?? "")
         }
         if arguments.contains("--settings") { model.page = .settings }
+        if arguments.contains("--all") { model.page = .all }
         if arguments.contains("--dark") { NSApp.appearance = NSAppearance(named: .darkAqua) }
         try? await Task.sleep(for: .milliseconds(400))
 
-        let host = NSHostingView(rootView: PanelView().environment(model).background(Color(nsColor: .windowBackgroundColor)))
+        let host = NSHostingView(rootView: PanelView().environment(model).environment(\.controlActiveState, .key).background(Color(nsColor: .windowBackgroundColor)))
         let size = host.fittingSize
         let window = NSWindow(contentRect: NSRect(origin: NSPoint(x: -4000, y: -4000), size: size), styleMask: [.borderless], backing: .buffered, defer: false)
         window.contentView = host

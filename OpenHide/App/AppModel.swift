@@ -19,7 +19,7 @@ final class AppModel {
     }
 
     enum Page {
-        case list, settings
+        case list, all, settings
     }
 
     private(set) var phase: Phase = .launching
@@ -54,6 +54,10 @@ final class AppModel {
 
     var inactive: [Alias] {
         aliases.filter { !$0.isActive && $0.matches(query) }
+    }
+
+    var recent: [Alias] {
+        Array(aliases.filter(\.isActive).prefix(5))
     }
 
     var trimmedQuery: String {
@@ -111,6 +115,7 @@ final class AppModel {
     func beginDraft(label: String = "") {
         guard phase == .ready else { return }
         page = .list
+        query = ""
         if draft == nil {
             draft = Draft(label: label)
         } else if !label.isEmpty {

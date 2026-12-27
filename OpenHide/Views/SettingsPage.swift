@@ -9,22 +9,11 @@ struct SettingsPage: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 4) {
-                Button("Back", systemImage: "chevron.left") { model.page = .list }
-                    .labelStyle(.iconOnly)
-                    .buttonStyle(IconButtonStyle())
-                    .keyboardShortcut(.cancelAction)
-                    .help("Back to addresses")
-                Text("Settings")
-                    .font(.headline)
-                Spacer()
-            }
-            .padding(.horizontal, 8)
-            .frame(height: 52)
+            PageHeader(title: "Settings")
             Divider()
             VStack(alignment: .leading, spacing: 16) {
                 if let notice = model.notice {
-                    Banner(text: notice, dismiss: model.dismissNotice)
+                    Banner(text: notice)
                 }
                 HStack {
                     Text("Open at login")
@@ -56,7 +45,6 @@ struct SettingsPage: View {
                 }
                 Divider()
                 Button("Open in System Settings…", action: model.openSystemSettings)
-                    .buttonStyle(.link)
             }
             .padding(Metrics.inset + 2)
             Divider()
@@ -65,9 +53,6 @@ struct SettingsPage: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 Spacer()
-                Button("Quit") { NSApp.terminate(nil) }
-                    .keyboardShortcut("q")
-                    .controlSize(.small)
             }
             .padding(.horizontal, Metrics.inset + 2)
             .frame(height: 40)

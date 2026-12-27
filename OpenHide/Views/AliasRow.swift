@@ -23,9 +23,8 @@ struct AliasRow: View {
                 row
             }
         }
-        .padding(.leading, 8)
-        .padding(.trailing, 4)
-        .frame(minHeight: 44)
+        .padding(.horizontal, 8)
+        .frame(minHeight: 42)
         .background(.primary.opacity(hovering || highlighted ? 0.07 : 0), in: .rect(cornerRadius: Metrics.corner))
         .onHover { hovering = $0 }
         .contextMenu { actions }
@@ -34,7 +33,7 @@ struct AliasRow: View {
     private var row: some View {
         HStack(spacing: 4) {
             Button {
-                model.copy(alias)
+                withAnimation(Motion.quick) { model.copy(alias) }
             } label: {
                 HStack(spacing: 8) {
                     VStack(alignment: .leading, spacing: 1) {
@@ -60,20 +59,6 @@ struct AliasRow: View {
             .help(alias.label.isEmpty ? alias.address : "\(alias.label)\n\(alias.address)")
             .accessibilityLabel("\(alias.title), \(alias.address)\(alias.isActive ? "" : ", inactive")")
             .accessibilityHint("Copies the address")
-            if !busy {
-                Menu {
-                    actions
-                } label: {
-                    Image(systemName: "ellipsis")
-                        .accessibilityLabel("Actions for \(alias.title)")
-                }
-                .menuStyle(.borderlessButton)
-                .menuIndicator(.hidden)
-                .fixedSize()
-                .frame(width: 26, height: 26)
-                .opacity(hovering || highlighted ? 1 : 0)
-                .accessibilityHidden(!(hovering || highlighted))
-            }
         }
     }
 
@@ -83,38 +68,28 @@ struct AliasRow: View {
             ProgressView()
                 .controlSize(.small)
                 .frame(width: 26, height: 26)
-        } else if copied || hovering || highlighted {
-            HStack(spacing: 4) {
-                if copied {
-                    Text("Copied")
-                        .font(.subheadline.weight(.medium))
-                        .transition(.opacity)
-                }
-                Image(systemName: copied ? "checkmark" : "doc.on.doc")
-                    .font(.system(size: 12, weight: .medium))
-                    .contentTransition(.symbolEffect(.replace))
-                    .frame(width: 16)
-                    .accessibilityHidden(true)
-            }
-            .foregroundStyle(copied ? AnyShapeStyle(.green) : AnyShapeStyle(.secondary))
-            .animation(Motion.quick, value: copied)
+        } else if copied {
+            Text("Copied")
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(.green)
+                .transition(.opacity)
         }
     }
 
     @ViewBuilder
     private var actions: some View {
-        Button("Copy Address", systemImage: "doc.on.doc") { model.copy(alias) }
-        Button("Rename…", systemImage: "pencil") {
+        Button("Copy Address") { model.copy(alias) }
+        Button("Rename…") {
             newLabel = alias.label
             model.confirmingDeleteID = nil
             model.renamingID = alias.id
         }
         Divider()
         if alias.isActive {
-            Button("Deactivate", systemImage: "pause.circle") { Task { await model.setActive(false, alias) } }
+            Button("Deactivate") { Task { await model.setActive(false, alias) } }
         } else {
-            Button("Reactivate", systemImage: "play.circle") { Task { await model.setActive(true, alias) } }
-            Button("Delete…", systemImage: "trash", role: .destructive) {
+            Button("Reactivate") { Task { await model.setActive(true, alias) } }
+            Button("Delete…", role: .destructive) {
                 model.renamingID = nil
                 model.confirmingDeleteID = alias.id
             }

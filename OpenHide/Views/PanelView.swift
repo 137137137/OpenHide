@@ -28,7 +28,8 @@ struct PanelView: View {
                 .transition(.opacity)
         case .ready:
             switch model.page {
-            case .list: ListPage()
+            case .list: HomePage()
+            case .all: AllPage()
             case .settings: SettingsPage()
             }
         }
