@@ -39,8 +39,6 @@ struct HomePage: View {
                 }
                 MenuRow(title: "Settings…") { model.page = .settings }
                     .keyboardShortcut(",")
-                MenuRow(title: "Quit") { NSApp.terminate(nil) }
-                    .keyboardShortcut("q")
             }
             .padding(6)
         }

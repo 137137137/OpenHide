@@ -10,8 +10,7 @@ struct SettingsPage: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             PageHeader(title: "Settings")
-            Divider()
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 12) {
                 if let notice = model.notice {
                     Banner(text: notice)
                 }
@@ -23,39 +22,39 @@ struct SettingsPage: View {
                         .toggleStyle(.switch)
                         .controlSize(.small)
                 }
-                Divider()
-                HStack(alignment: .center, spacing: 8) {
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(model.account?.name.isEmpty == false ? model.account?.name ?? "" : "Apple Account")
-                            .font(.body.weight(.medium))
-                            .lineLimit(1)
-                            .truncationMode(.tail)
-                        if let appleID = model.account?.appleID, !appleID.isEmpty {
-                            Text(appleID)
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                if let account = model.account {
+                    Divider()
+                    HStack(spacing: 8) {
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(account.name.isEmpty ? "Apple Account" : account.name)
                                 .lineLimit(1)
-                                .truncationMode(.middle)
-                                .help(appleID)
+                            if !account.appleID.isEmpty {
+                                Text(account.appleID)
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                                    .lineLimit(1)
+                                    .truncationMode(.middle)
+                                    .help(account.appleID)
+                            }
                         }
+                        Spacer(minLength: 8)
+                        Button("Sign Out", action: model.signOut)
+                            .fixedSize()
                     }
-                    Spacer(minLength: 8)
-                    Button("Sign Out", action: model.signOut)
-                        .fixedSize()
                 }
-                Divider()
-                Button("Open in System Settings…", action: model.openSystemSettings)
             }
-            .padding(Metrics.inset + 2)
+            .padding(.horizontal, Metrics.inset)
+            .padding(.bottom, Metrics.inset)
             Divider()
-            HStack {
-                Text("OpenHide \(version)")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                Spacer()
+                .padding(.horizontal, Metrics.inset)
+            VStack(spacing: 0) {
+                if model.account != nil {
+                    MenuRow(title: "Open in System Settings…", action: model.openSystemSettings)
+                }
+                MenuRow(title: "Quit OpenHide", detail: version.isEmpty ? nil : "v\(version)") { NSApp.terminate(nil) }
+                    .keyboardShortcut("q")
             }
-            .padding(.horizontal, Metrics.inset + 2)
-            .frame(height: 40)
+            .padding(6)
         }
     }
 }

@@ -84,29 +84,3 @@ struct Banner: View {
             .background(.orange.opacity(0.14), in: .rect(cornerRadius: Metrics.corner))
     }
 }
-
-struct Notice: View {
-    let title: String
-    var message: String?
-
-    var body: some View {
-        VStack(spacing: 8) {
-            Image("MenuBarIcon")
-                .resizable()
-                .frame(width: 36, height: 36)
-                .foregroundStyle(.secondary)
-                .accessibilityHidden(true)
-            Text(title)
-                .font(.headline)
-                .multilineTextAlignment(.center)
-            if let message {
-                Text(message)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
-        .frame(maxWidth: .infinity)
-    }
-}
